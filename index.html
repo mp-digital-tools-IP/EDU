@@ -641,6 +641,164 @@ button.hubTag:hover{text-decoration:underline}
  .netLegend>div span{gap:4px}
  .netLegend i{width:7px;height:7px}
 }
+
+/* Обзор и раскрытая ветвь цели */
+.netPanel .netPrompt{font-size:14px;color:#075b50;font-weight:560}
+.type-graph .netChip{display:grid;grid-template-columns:auto 1fr auto;align-items:center;text-align:left;width:100%;gap:8px;line-height:1.24}
+.type-graph .netChip span:first-child{min-width:40px}
+.type-graph .netChip span:nth-child(2){font-weight:490}
+.type-graph .gbar{scroll-margin-top:8px}
+.branchBox{min-width:0;margin-top:12px;background:#fff;border:1px solid #d5e0dc;border-radius:16px;scroll-margin-top:6px;overflow:hidden}
+.branchBar,.branchHint,.branchLegend,.branchPeers,.branchStats>div,.branchInfo,.branchJob{display:flex;align-items:center;gap:8px}
+.branchBar,.branchHint{justify-content:space-between;flex-wrap:wrap;font-size:14px;padding:12px 18px}
+.branchBar{border-bottom:1px solid #e2ebe6;gap:8px 20px}
+.branchBar>span{margin-right:auto}
+.branchBar>span b,.branchStats strong{color:#ad3525;font-weight:680;white-space:nowrap;margin-left:4px}
+.branchLegend{gap:16px;flex-wrap:wrap}
+.branchLegend .state{font-size:13px}
+.branchFilter{padding:9px 18px;background:#fff5e0;font-size:14px}
+.branchHint{border-top:1px solid #e2ebe6;color:#476062;font-size:13px}
+.branchHint .text{font-size:inherit}
+.branchMap{
+ --step:clamp(35px,3vw,49px);
+ position:relative;display:grid;align-items:center;grid-template-columns:16% 7% 36% 9% 32%;
+ min-height:438px;padding:18px clamp(14px,1.8vw,32px) 22px;
+ background:radial-gradient(#d5e4de 0.8px,transparent 1px) center/18px 18px,#fafcfb;
+ isolation:isolate
+}
+.branchWires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1;stroke-linecap:round;fill:none}
+.branchArc{opacity:.36;stroke-width:1.7}
+.branchArc.picked{stroke-width:3.3;opacity:1}
+.endArc{stroke-width:2.7}
+.endArc.broken{stroke-dasharray:6 6;stroke-width:2}
+.branchRoot{grid-column:1;min-width:0;border-radius:14px;background:white;box-shadow:0 3px 14px #143b4211,0 0 0 1px #d5e0dc}
+.branchHub{color:#fff;text-align:left;border-radius:14px 14px 0 0;padding:16px 14px}
+.branchHub>span{display:block;font-weight:710;font-size:clamp(18px,1.8vw,25px);letter-spacing:-.7px;margin-bottom:4px}
+.branchHub h2{color:inherit;line-height:1.2;font-size:clamp(15px,1.27vw,21px);font-weight:560;letter-spacing:-.35px;overflow-wrap:anywhere;hyphens:auto}
+.branchStats{padding:14px;font-size:clamp(12.5px,1vw,16px)}
+.branchStats>b{font-weight:630}
+.branchStats>div{margin-top:7px;justify-content:space-between;gap:2px}
+.branchList{grid-column:3;min-width:0;display:grid;gap:6px}
+.branchItem,.branchColumns{display:grid;align-items:center;text-align:left;min-width:0;font-size:clamp(13px,1.06vw,17px);grid-template-columns:4.15em 1fr calc(3 * var(--step));border:1px solid transparent;padding:6px 6px 6px 10px}
+.branchColumns{grid-template-columns:1fr repeat(3,var(--step));padding-block:0 2px;color:#486364}
+.branchColumns b{font-weight:630;color:var(--fg)}
+.branchColumns>span{text-align:center;font-size:.81em;line-height:1.2;font-weight:520}
+.branchItem,.branchEnd{border-radius:10px;line-height:1.2;min-height:40px;width:100%;transition:background .14s,border-color .14s;touch-action:manipulation}
+.branchItem{background:#fff;border-color:#cdded8;box-shadow:0 2px 3px #14413804;letter-spacing:-.25px}
+.branchItem:hover{background:#edf6f1;border-color:#579a89}
+.branchItem[aria-pressed=true]{color:white;background:#103e42;border-color:#103e42;box-shadow:0 2px 7px #11373927}
+.branchShort{padding-right:6px;font-weight:490}
+.branchCode{font-weight:690;letter-spacing:-.4px;color:#00675a}
+.branchItem[aria-pressed=true] .branchCode{color:#94f4d0}
+.branchSigns{display:grid;grid-template-columns:repeat(3,1fr);justify-items:center}
+.branchSigns i{display:grid;place-items:center;width:22px;height:22px;font:700 16px/1 Arial;border-radius:50%;background:var(--p);color:var(--color)}
+.branchSigns .cН{background:#ffe5df;color:#bc311d}
+.branchOut{grid-column:5;min-width:0;overflow-anchor:none}
+.branchInfo{width:100%;background:#eef4f1;border:1px solid #d2e3dc;color:#163f42;justify-content:space-between;text-align:left;padding:12px 14px;font-size:clamp(15px,1.22vw,20px);line-height:1.24;font-weight:570;border-radius:11px}
+.branchInfo:hover{background:#e2f0e9}
+.branchInfo span>b{color:#00695c;font-weight:730;margin-right:5px}
+.branchInfo small{display:block;color:#465e60;font-size:.85em;margin-top:6px;font-weight:470}
+.branchInfo small b{color:#00695c}
+.branchInfo small.branchOrigin{margin:0 0 5px;color:#456863;font-size:12px}
+.branchInfo>b,.branchEnd>b{font-size:21px;font-weight:540;line-height:1}
+.branchPeers{font-size:13px;color:var(--muted);gap:5px;flex-wrap:wrap;margin-top:8px}
+.branchLevel{margin-top:clamp(14px,1.45vw,22px)}
+.branchJob{gap:4px 8px;justify-content:space-between;flex-wrap:wrap;margin:0 0 6px}
+.branchJob h3{font-size:clamp(15px,1.22vw,19px);font-weight:660;letter-spacing:-.4px}
+.branchJob .state{font-size:clamp(12px,1vw,15px)}
+.branchEnd{display:grid;position:relative;grid-template-columns:3.55em 1fr auto;align-items:center;text-align:left;gap:8px;border:1px solid color-mix(in srgb,var(--color) 28%,#fff);padding:9px 12px;color:var(--fg);background:color-mix(in srgb,var(--p) 54%,white);font-size:clamp(13px,1.07vw,17px);font-weight:500;min-height:45px}
+.branchEnd:before{content:'';position:absolute;left:0;top:50%;transform:translate(-50%,-50%);width:8px;height:8px;border-radius:50%;border:2px solid white;box-shadow:0 0 0 1px var(--color);background:var(--color)}
+.branchEnd+.branchEnd{margin-top:5px}
+.branchEnd .endCode{font-weight:700;color:var(--color)}
+.branchEnd>b{color:var(--color)}
+.branchEnd:hover{border-color:var(--color);background:var(--p)}
+.emptyEnd{grid-template-columns:1fr auto;border-style:dashed;border-color:#e09482;font-weight:430;line-height:1.33;color:#6b392e}
+.emptyEnd:before{background:white}
+.branchExtra{margin-top:12px;color:#51665e;font-size:13px}
+.branchExtra summary{font-weight:560;cursor:pointer;padding:7px 0}
+.branchExtra p{margin-bottom:5px}
+.branchExtra .netChip{margin-top:5px}
+.branchBox .branchExtra summary{font-size:13px;letter-spacing:-.25px}
+@media(min-width:901px){
+ .manyRows .branchList{gap:4px}
+ .manyRows .branchItem{padding-block:4px;min-height:34px}
+ .manyRows .branchLevel{margin-top:14px}
+ .manyRows .branchEnd{min-height:40px;padding-block:7px}
+}
+@media(min-width:1500px){
+ .branchMap{min-height:540px;padding-block:28px}
+ .branchItem{min-height:47px}
+ .branchList{gap:8px}
+ .branchEnd{min-height:50px}
+}
+@media(min-width:901px) and (max-width:1170px){
+ .branchMap{grid-template-columns:18% 5.5% 36.5% 7% 33%;--step:31px;padding-inline:12px}
+ .branchStats,.branchHub{padding:12px 9px}
+ .branchItem{grid-template-columns:3.8em 1fr calc(3 * var(--step));padding-inline:7px 4px;line-height:1.16}
+ .branchColumns{padding-inline:7px 4px}
+ .branchEnd{padding-inline:10px 8px;grid-template-columns:3.1em 1fr auto;gap:6px}
+ .emptyEnd{grid-template-columns:1fr auto}
+}
+@media(max-width:900px){
+ .branchBar,.branchHint{padding:9px 12px;font-size:13px}
+ .branchBar{gap:7px 11px}.branchLegend{gap:12px}
+ .branchMap{grid-template-columns:24px minmax(0,39%) 11% minmax(0,1fr);padding:12px 12px 15px 6px;row-gap:12px;min-height:0;align-items:start;--step:27px}
+ .branchRoot{grid-column:1/-1;display:grid;grid-template-columns:1fr auto;align-items:center;margin-left:4px;border-radius:10px}
+ .branchHub{border-radius:10px 0 0 10px;display:flex;align-items:center;gap:8px;padding:10px;min-height:100%}
+ .branchHub>span{white-space:nowrap;margin:0}
+ .branchStats{padding:9px 12px}.branchStats>div{font-size:13px;gap:8px;margin-top:2px}
+ .branchStats>b{font-size:13px}
+ .branchList{grid-column:2;align-self:center;gap:5px}
+ .branchOut{grid-column:4;align-self:center}
+ .branchItem{grid-template-columns:1fr calc(3 * var(--step));padding:5px 6px}
+ .branchColumns{grid-template-columns:1fr repeat(3,var(--step));padding-inline:6px}
+ .branchShort{grid-column:1/-1;grid-row:2;margin-top:3px;padding:0}
+ .branchSigns i{font-size:14px;height:18px;width:18px}
+ .branchEnd{min-height:44px}
+ .branchMap .hubTag{padding:6px 9px}
+}
+@media(max-width:700px){
+ .branchBar{padding:8px 9px}
+ .branchBox{margin-top:8px;border-radius:12px}
+ .branchMap{grid-template-columns:22px clamp(63px,18vw,91px) clamp(34px,10.5vw,71px) minmax(0,1fr);padding:9px 10px 14px 2px;row-gap:10px;background-size:14px 14px}
+ .branchRoot{margin-left:7px;grid-template-columns:1fr}
+ .branchHub{font-size:14px;padding:9px 10px;gap:10px;border-radius:10px 10px 0 0}
+ .branchHub>span{font-size:16px}.branchHub h2{font-size:14px}
+ .branchStats{display:flex;justify-content:space-between;gap:3px;font-size:12px;padding:7px 9px}
+ .branchStats>div{display:block;line-height:1.28;margin:0;font-size:12px}
+ .branchStats strong{display:block;margin-left:0}
+ .branchItem{display:flex;justify-content:center;flex-direction:column;align-items:center;min-height:45px;gap:3px;padding:4px 2px;border-radius:8px}
+ .branchShort,.branchColumns{display:none}
+ .branchCode{font-size:13px}
+ .branchSigns{gap:3px}
+ .branchSigns i{width:15px;height:15px;font-size:12px}
+ .branchInfo{padding:9px 8px;gap:4px;font-size:14px;letter-spacing:-.25px}
+ .branchInfo small{margin-top:5px;font-size:12px}
+ .branchJob h3{font-size:14px}
+ .branchJob{gap:3px 7px;margin-bottom:5px}
+ .branchJob .state{font-size:12px;gap:4px}
+ .branchJob .state i{font-size:12px;min-width:16px;height:16px}
+ .branchEnd{display:block;min-height:44px;padding:7px 18px 7px 10px;border-radius:8px;overflow-wrap:anywhere;font-size:13px}
+ .endCode{display:inline-block;margin-right:5px}
+ .branchEnd>b{position:absolute;right:6px;top:50%;transform:translateY(-50%);font-size:16px}
+ .branchLevel{margin-top:12px}
+ .branchWhy{font-size:12.5px}
+ .branchHint{font-size:12px;padding:9px}
+ .branchPeers{font-size:12px;gap:4px}
+ .branchMap .hubTag{padding:5px 7px}
+ .branchLegend{gap:4px 9px}
+ .branchLegend .state{gap:3px;font-size:12px}
+ .branchLegend .state i{font-size:12px;min-width:16px;height:16px}
+ .branchBar>span{flex:1;line-height:1.25}
+ .branchMap .netChip{display:block}
+ .branchMap .netChip span:first-child{margin-right:5px}
+ .branchMap .netChip b{margin-left:4px}
+ .branchArc{opacity:.26;stroke-width:1.5}
+ .branchArc.picked{stroke-width:2.4}
+ .endArc{stroke-width:2.1}
+ .endArc.broken{stroke-dasharray:4 5;stroke-width:1.8}
+}
+@media(prefers-reduced-motion:reduce){.branchItem,.branchEnd{transition:none}}
 </style></head>
 <body>
 <header><div class="wrap head">
@@ -755,6 +913,13 @@ function restore(){let a=new URLSearchParams(location.hash.slice(1));
   if(a.get('point'))netKey='';
   if(a.has('node'))netKey=find(a.get('node'))?.key||'';
   netClause=relations.get(a.get('point'))?.length?a.get('point'):'';
+  // Короткая ссылка на развёрнутую цель, в том числе без выбранного показателя.
+  if(a.get('all')!=='1'&&!netClause&&/^[0-5]$/.test(a.get('g'))){
+   tab=1;front='graph';overview=false;only=a.get('filter')==='gaps';
+   if(!netKey&&!a.has('node'))netKey=find(a.get('k'))?.key||'';
+   pickGoal(+a.get('g'));
+   if(!find(a.get('k'))?.groups.includes(group[goal]))return;
+  }
  }
  let r=find(a.get('k')),g=Number(a.get('g'));if(!r||!has(r,g)){if(a.get('v')==='clauses')tab=6;else if(['graph','3d'].includes(a.get('v'))){tab=1;overview=true;front=a.get('v')==='graph'?'graph':'space';only=a.get('filter')==='gaps'}return}key=r.key;goal=g;source=a.get('src')==='s'&&r.map?'s':r.pr?'p':'s';tab=({'3d':1,answers:2,plans:3,goals:4,projects:5,clauses:6,graph:1})[a.get('v')]||0;overview=a.get('all')==='1';periodView=a.get('years')==='s'?'s':'p';let sg=Number(a.get('scope'));periodGroup=a.has('scope')&&[0,1,2,3,periodView==='p'?5:4].includes(sg)?sg:-1;only=a.get('filter')==='gaps'&&(overview||hasGap(r));front=a.get('v')==='graph'?'graph':['list','space','graph'].includes(a.get('mode'))?a.get('mode'):'volume';scView=a.get('sv')==='p'?'p':'s';projectSet=['form5','report'].includes(a.get('ps'))?a.get('ps'):'map';projGroup=Number(a.get('pg')??-1);if(![-1,0,1,2,3,5].includes(projGroup)||projectSet==='map'&&projGroup===5)projGroup=-1}
 function linked(r){return source==='p'?r.groups.map(idx).filter(i=>i!==4):r.groups.map(idx)}
@@ -1021,7 +1186,7 @@ function context(){
 }
 function guide(how=false){
  const res=statusTable(D.rows);
- drawer(how?'Как подготовить ответ':'Как читать связи','<div class="pad">'+(how?'<h3>Один ответ от факультета</h3><p>В разделе «Матрица и 3D» видны все четыре цели. В режиме «Граф СЦ» общие показатели соединяют сразу несколько целей. В «Сводке по СЦ» можно перейти от цели к программе и обратно. В «Связях» строка переключает подсветку, стрелка справа открывает подробности. В «Пунктах КПЭ» нажмите на пересечение с целью для разбора связей. В «Мероприятиях» доступны проекты 2026 года и инициативы 2027 года. В разделе «Планы по годам» можно сверить плановые значения по годам.</p><p>Сначала откройте показатель. Прочитайте пункты по каждой должности и нажмите под нужной должностью «Внести предложение». Для каждой из трёх ролей нужен отдельный ответ. Зафиксируйте решение факультета собственными словами.</p><p>В «Моих предложениях» проверьте охват трёх ролей и скачайте JSON. Передайте этот файл координатору. Страница ничего не отправляет. Из другой версии матрицы ответы можно перенести через JSON.</p>':'')+
+ drawer(how?'Как подготовить ответ':'Как читать связи','<div class="pad">'+(how?'<h3>Один ответ от факультета</h3><p>В разделе «Матрица и 3D» видны все четыре цели. В режиме «Граф СЦ» нажмите на цель, чтобы увидеть её показатели. Выберите показатель, чтобы проследить линии к пунктам ППС, заведующего кафедрой и декана. Нажмите на пункт для разбора связи или на красный блок для просмотра пробела. В «Сводке по СЦ» можно перейти от цели к программе и обратно. В «Связях» строка переключает подсветку, стрелка справа открывает подробности. В «Пунктах КПЭ» нажмите на пересечение с целью для разбора связей. В «Мероприятиях» доступны проекты 2026 года и инициативы 2027 года. В разделе «Планы по годам» можно сверить плановые значения по годам.</p><p>Сначала откройте показатель. Прочитайте пункты по каждой должности и нажмите под нужной должностью «Внести предложение». Для каждой из трёх ролей нужен отдельный ответ. Зафиксируйте решение факультета собственными словами.</p><p>В «Моих предложениях» проверьте охват трёх ролей и скачайте JSON. Передайте этот файл координатору. Страница ничего не отправляет. Из другой версии матрицы ответы можно перенести через JSON.</p>':'')+
  '<h3>40 показателей и 3 должности</h3>'+res+
  '<p>14 показателей программы и 28 показателей карты. ЦПЭ1 и ЦПЭ10 входят в оба перечня. Каждый из них учитываем один раз. Один показатель может относиться к нескольким целям, поэтому итоги целей не складываются.</p><h3>Четыре стратегические цели</h3>'+statusTable(scRows)+'<p>Здесь 34 уникальных показателя. Ещё три относятся только к общей части карты, а три показателя программы не привязаны к конкретной СЦ.</p>'+
  note('Вклад','Действующий КПЭ даёт часть данных для расчёта показателя университета.')+note('Косвенный результат','КПЭ относится к тому же процессу, но не подтверждает итог университета. В 11 из 50 случаев не подтверждено совпадение методик.')+note('Нет КПЭ','В изученных положениях подходящего пункта нет. В 23 из 58 случаев существенны границы ответственности или полномочия. Такие пояснения приведены внутри ячеек.')+
@@ -1503,7 +1668,9 @@ function showRules(){
  '<p>В режиме «Все СЦ» '+scRows.length+' уникальных показателя по четырём целям × 3 должности = '+scRows.length*3+' оценки. Вклад — '+b.В+', косвенный результат — '+b.К+', нет КПЭ — '+b.Н+'. Ещё шесть показателей располагаются только в разделах «Общие» и «Без привязки к СЦ». Повторы между целями не суммируются.</p>'+
  '<p>В «Пунктах КПЭ» видно каждую пару «пункт — показатель». Один пункт может относиться к нескольким показателям, а одну оценку должности могут подтверждать несколько пунктов. Число у буквы показывает количество показателей с этим типом связи. Один и тот же показатель может встречаться у нескольких целей.</p>'+
  '<p>'+relationMark('К*')+' Дополнительные косвенные связи видны в разборе. Они не меняют оценки в основной матрице. У R17* и R18* звёздочка входит в сам код.</p>'+
- '<p>В режиме 3D высота столбца показывает число основных пунктов по должности. По цвету и знаку видно характер связи. В графе один узел соответствует одному показателю, линии ведут ко всем его целям.</p>'+
+ '<p>В режиме 3D высота столбца показывает число основных пунктов по должности. По цвету и знаку видно характер связи.</p>'+
+ '<h3>Граф СЦ</h3><p>На общем графе каждый показатель соединён со всеми своими целями. Нажмите на цель, чтобы увидеть её показатели. Сначала выделяется ранее выбранный показатель, если он входит в эту цель. Иначе граф по возможности показывает пример, где у одних должностей КПЭ есть, а у других отсутствует.</p>'+
+ '<p>Для выбранного показателя сплошные линии ведут к пунктам КПЭ. Красный пунктир заканчивается описанием пробела. Знаки у каждого показателя идут в порядке ППС, заведующий кафедрой, декан. Счётчики под названием цели показывают число показателей без КПЭ у каждой должности. Сверху указано, сколько показателей не имеют КПЭ ни у одной из трёх должностей.</p>'+
  '<small>Карта по приказу № 1278-ОД, программа «Приоритет-2030», положения № 102-ОД, 103-ОД и 104-ОД с поправками 2026 года.</small></div>');
 }
 function scopeBasis(r,g){
@@ -1588,19 +1755,38 @@ const atlasLayout={
 const hubColors=['#007966','#336f9d','#805cad','#b75d16','#4c7064','#596d78'];
 const hubNames=['Наука и технологии','Инженерное образование','Культура и управление','Производительность и ИИ','Общие показатели','Без привязки к СЦ'];
 const atlasMulti=r=>r.groups.filter(s=>idx(s)<4).length>1;
-let netKey='ЦПЭ2',netClause='',netYaw=0,netPitch=0,netDrag=null,netBlock=0;
-function resetAtlas(){netKey=overview?'ЦПЭ2':'';netClause='';netYaw=netPitch=0}
+let netKey='',netClause='',netYaw=0,netPitch=0,netDrag=null,netBlock=0;
+function resetAtlas(){netKey='';netClause='';netYaw=netPitch=0}
 function selectAtlas(k){
  if(performance.now()<netBlock||!find(k))return;
+ if(main.querySelector('.branchMap')){selectBranch(k);return}
  netKey=k;netClause='';
- if(!overview&&!has(find(k),goal)){overview=true;render();main.querySelector('.netOn')?.focus({preventScroll:true});return}
+ if(!overview){
+  if(!has(find(k),goal))overview=true;
+  render();focusAtlas();return
+ }
  updateAtlas();remember()
 }
 function selectHub(g){
- if(performance.now()<netBlock)return;
- if(!overview&&goal===g){overview=true}
- else{overview=false;pickGoal(g)}
- netKey='';netClause='';render()
+ if(performance.now()<netBlock||!group[g])return;
+ if(!overview&&goal===g&&!netClause){overview=true;netKey=''}
+ else{
+  const prev=find(netKey)||byGoalIfFocused(g);
+  overview=false;pickGoal(g);
+  netKey=prev&&has(prev,g)?prev.key:'';
+ }
+ netClause='';render();focusAtlas()
+}
+function byGoalIfFocused(g){
+ if(!netClause)return;
+ const matches=byGoal(netClause,g).filter(t=>!only||hasGap(t.row));
+ return (matches.find(t=>t.s!=='К*')||matches[0])?.row
+}
+function focusAtlas(){
+ const target=main.querySelector('.branchItem[aria-pressed=true],.netHub');
+ target?.focus({preventScroll:true});
+ const bar=main.querySelector('.gbar');
+ if(bar&&(innerWidth<=900||innerHeight<815||bar.getBoundingClientRect().top<0))bar.scrollIntoView({block:'start'})
 }
 function showAtlasPoint(c){
  if(!relations.get(c)?.length)return;
@@ -1629,9 +1815,10 @@ function atlasKey(r){
 function atlas(){
  const title='Граф стратегических целей';
  const tools=gapsButton(false)+toggles();
+ if(!overview&&!netClause){branchView(heading(title,tools)+goalBar());return}
  const data=graphScope();
  if(!data.selectedRow)netKey='';
- const instructions='<span>Линии ведут к целям. Точки слева направо — ППС, завкафедрой и декан.</span>'+(only?'<span> Показаны показатели с пробелом хотя бы у одной должности.</span>':'');
+ const instructions='<span>Нажмите на цель, чтобы увидеть её показатели и пункты КПЭ. Точки слева направо — ППС, завкафедрой и декан.</span>'+(only?'<span> Показаны показатели с пробелом хотя бы у одной должности.</span>':'');
  const viewBar='<div class="netToolbar">'+btn('netreset','Все связи','graphTool resetNet')+
   '<span class="projection">'+btn('view3:left','↶','graphTool','aria-label="Повернуть граф влево"')+btn('view3:tilt','Объём','graphTool netTilt',pressed(!!netPitch))+btn('view3:right','↷','graphTool','aria-label="Повернуть граф вправо"')+'</span></div>';
  const board='<div class="netMap"><div class="netTop"><div class="netCounts"></div>'+viewBar+'</div>'+
@@ -1656,18 +1843,18 @@ function atlasPanel(ctx){
  if(!r){
   const gaps=sub.filter(x=>x.roles.every(z=>z.s==='Н'));
   return '<small>'+(overview?'Обзор по четырём целям':h(group[goal]))+'</small><h2>'+h(overview?'Где нет действующих КПЭ':goals[goal])+'</h2>'+
-   '<p><b>'+gaps.length+' из '+sub.length+'</b> без КПЭ у всех трёх должностей'+(only?' в выбранной группе':'')+'.</p>'+
+   '<p><b>'+gaps.length+' из '+sub.length+'</b> без КПЭ у всех трёх должностей'+(only?' в выбранной группе':'')+'.</p><p class="netPrompt">Нажмите на цель, чтобы раскрыть показатели и пункты КПЭ по должностям.</p>'+
    (overview?'<div class="hubList">'+hs.map(g=>{
     const rr=sub.filter(x=>has(x,g)),n=rr.filter(x=>gaps.includes(x)).length;
-    return btn('netgoal:'+g,txt(group[g],'hubTag hub'+g)+txt(goals[g])+'<b>'+n+' из '+rr.length+'</b>','hubLine')
+    return btn('netgoal:'+g,txt(group[g],'hubTag hub'+g)+txt(goals[g])+'<b>'+n+' из '+rr.length+' ›</b>','hubLine')
    }).join('')+'</div>':'')+
    '<h3>'+(overview?'Показатели без КПЭ':'Показатели цели')+'</h3><div class="nodeLinks">'+(overview?gaps:sub).map(row=>atlasNav(row)).join('')+'</div>'
  }
  const points=[...relations].flatMap(([c,list])=>list.filter(t=>t.row===r).map(t=>({...t,c})));
  const extra=points.filter(t=>t.s==='К*');
- const chip=(c,isExtra=false)=>btn('match:'+c+':'+r.key,h(c)+(isExtra?'*':'')+' ›','netChip','title="'+h(clauseIndex.get(c).name)+'"');
+ const chip=(c,isExtra=false)=>btn('match:'+c+':'+r.key,txt(c+(isExtra?' · К*':''))+txt(clauseIndex.get(c).name)+'<b>›</b>','netChip');
  return '<small>'+h([r.pr?'Приоритет-2030':'',r.map?'Карта целей':''].filter(Boolean).join(' · '))+'</small>'+
-  '<h2>'+txt(r.key,'relCode')+h(r.title)+'</h2><div class="nodeGoals">'+r.groups.map(name=>btn('netgoal:'+idx(name),h(name),'hubTag hub'+idx(name),'title="'+h(D.info[name])+'"')).join('')+'</div>'+
+  '<h2>'+txt(r.key,'relCode')+h(r.title)+'</h2><div class="nodeGoals"><small>Раскрыть связи</small>'+r.groups.map(name=>btn('netgoal:'+idx(name),h(name)+' ›','hubTag hub'+idx(name),'title="'+h(D.info[name])+'"')).join('')+'</div>'+
   (r.value.tag?'<div class="nodePlan">План 2027 <b>'+h(r.value.tag)+'</b></div>':'')+
   '<div class="netRoles">'+r.roles.map((z,i)=>'<div class="netRole"><div><b>'+roleNames[i]+'</b>'+mark(z.s)+'</div><p>'+h(z.why)+'</p>'+
     (z.codes.length?'<div class="nodeChips">'+z.codes.map(c=>chip(c)).join('')+'</div>':'')+'</div>').join('')+'</div>'+
@@ -1697,11 +1884,12 @@ function updateAtlas(rebuild=false){
 }
 
 function focusMapOnPhone(){
- if(innerWidth<=780)main.querySelector('.netMap')?.scrollIntoView({block:'start'});
+ if(innerWidth<=780)main.querySelector('.netMap,.branchBox')?.scrollIntoView({block:'start'});
 }
 
 // Перспективная проекция. Глубина у показателя зависит от охвата должностей.
 function drawAtlas(){
+ if(main.querySelector('.branchMap')){drawBranches();return}
  const board=main.querySelector('.netBoard');if(!board||!board.clientWidth)return;
  const {available,hs,focus,selectedRow,special}=graphScope();
  const narrow=board.clientWidth<660;
@@ -1863,6 +2051,141 @@ function netArc(layout,items,from,to,W,H){
  return 'M'+x+' '+y+(picked?' Q'+((x+u)/2-dy*picked)+' '+((y+v)/2+dx*picked)+' ':' L')+u+' '+v;
 }
 
+// В раскрытой цели все показатели видны сразу. Рисуем только исходящие
+// связи выбранного показателя, чтобы соседние линии не пересекались.
+function branchSummary(rows){
+ return {
+  gaps:rows.filter(r=>r.roles.every(z=>z.s==='Н')).length,
+  missing:roleNames.map((_,i)=>rows.filter(r=>r.roles[i].s==='Н').length)
+ };
+}
+function branchChoice(rows,k){
+ return rows.find(r=>r.key===k)||
+  rows.find(r=>hasGap(r)&&r.roles.some(z=>z.s!=='Н'))||rows[0]
+}
+function branchItem(r){
+ const info=r.roles.map((z,i)=>roleNames[i]+' — '+stat[z.s]).join(', ');
+ const signs=r.roles.map(z=>'<i class="c'+z.s+'">'+icons[z.s]+'</i>').join('');
+ const name=h(r.key+' · '+r.title+' · '+info);
+ return btn('net:'+r.key,txt(r.key,'branchCode')+txt(r.short,'branchShort')+
+  '<span class="branchSigns" aria-hidden="true">'+signs+'</span>',
+  'branchItem','data-k="'+h(r.key)+'" title="'+name+'" aria-label="'+name+'" '+pressed(false))
+}
+function branchEnd(r,z,i){
+ const label=h(r.key+' · '+roleNames[i]+' · '+stat[z.s]);
+ const head='<div class="branchJob"><h3>'+h(roleNames[i])+'</h3>'+mark(z.s)+'</div>';
+ const gap=()=>btn('cell:'+r.key+':'+i,'<span class="branchWhy">'+h(z.why)+'</span><b aria-hidden="true">›</b>',
+  'branchEnd emptyEnd','data-l="'+i+'" aria-label="'+label+' · '+h(z.why)+'"');
+ const link=c=>{
+  const name=clauseIndex.get(c).name;
+  return btn('match:'+c+':'+r.key,txt(c,'endCode')+txt(name)+'<b aria-hidden="true">›</b>',
+   'branchEnd','data-l="'+i+'" aria-label="'+label+' · '+h(c+' · '+name)+'"')
+ };
+ return '<section class="branchLevel c'+z.s+'" data-role="'+i+'">'+head+
+  (z.codes.length?z.codes.map(link).join(''):gap())+'</section>'
+}
+function branchDetail(r){
+ const more=r.groups.filter(g=>idx(g)!==goal);
+ const others=more.length?'<div class="branchPeers">Также '+more.map(g=>
+  btn('netgoal:'+idx(g),h(g)+' ›','hubTag hub'+idx(g),'title="'+h(locName(idx(g)))+'"')).join('')+'</div>':'';
+ const plan=r.value.tag?'<small>План 2027 · <b>'+h(r.value.tag)+'</b></small>':'';
+ const origin=[r.pr?'Приоритет-2030':'',r.map?'Карта целей':'',r.key==='ХР4'?'предполагаемая связь':''].filter(Boolean).join(' · ');
+ const head=btn('read:'+r.key,'<span><small class="branchOrigin">'+h(origin)+'</small><b>'+h(r.key)+'</b> '+h(r.title)+plan+'</span><b aria-hidden="true">›</b>',
+  'branchInfo','title="'+h(scopeBasis(r,goal))+'" aria-label="'+h(r.key+' · '+r.title+' · '+origin+' · Показатель и действующие пункты')+'"');
+ const extras=D.evidence.extra.filter(t=>t.key===r.key);
+ const moreLinks=extras.length?'<details class="branchExtra"><summary>К* · Дополнительные связи ('+extras.length+')</summary>'+
+  '<p>Эти косвенные связи не меняют оценки по должностям.</p>'+extras.map(({code:c})=>
+  btn('match:'+c+':'+r.key,txt(c)+txt(clauseIndex.get(c).name)+'<b>›</b>','netChip')).join('')+'</details>':'';
+ return head+others+r.roles.map((z,i)=>branchEnd(r,z,i)).join('')+moreLinks
+}
+function branchView(header){
+ const all=slice(goal),rows=rowset(),r=branchChoice(rows,netKey);
+ const {gaps,missing}=branchSummary(all);
+ const name=goal<4?txt(group[goal]):'';
+ const root='<div class="branchRoot"><div class="branchHub hub'+goal+'">'+name+'<h2>'+h(goals[goal])+'</h2></div>'+
+  '<div class="branchStats"><b>Нет КПЭ</b>'+missing.map((n,i)=>'<div>'+txt(roleNames[i])+'<strong>'+n+' из '+all.length+'</strong></div>').join('')+'</div></div>';
+ const indicators='<div class="branchList" role="group" aria-label="Показатели · '+h(locName(goal))+'">'+
+  '<div class="branchColumns"><b>Показатели · '+rows.length+'</b><span>ППС</span><span title="Заведующий кафедрой">Зав.</span><span>Декан</span></div>'+
+  rows.map(branchItem).join('')+'</div>';
+ const intro='<div class="branchBar">'+btn('netreset','‹ Все связи','graphTool')+
+   '<span>Без КПЭ на всех трёх уровнях · <b>'+gaps+' из '+all.length+'</b></span>'+
+   '<div class="branchLegend">'+['В','К','Н'].map(mark).join('')+'</div></div>';
+ const note=only?'<p class="branchFilter">Показатели с пробелами · '+rows.length+' из '+all.length+'. Итоги относятся ко всей группе.</p>':'';
+ renderView(main,'<div class="overview type-graph">'+header+'<section class="branchBox" aria-label="'+h(locName(goal))+'">'+intro+note+
+  '<div class="branchMap'+(rows.length>10?' manyRows':'')+'"><svg class="branchWires" aria-hidden="true"></svg>'+root+indicators+
+  '<div class="branchOut" aria-live="polite"></div></div><div class="branchHint">'+
+  '<span>Знаки по порядку — ППС, завкафедрой и декан. Выберите показатель, затем пункт КПЭ или пробел.</span>'+
+  btn('rules','Принцип оценки','text')+'</div></section></div>');
+ selectBranch(r.key,false)
+}
+function selectBranch(k,save=true){
+ const rows=main.querySelectorAll('.branchItem');
+ const active=Array.from(rows).find(el=>el.dataset.k===k);
+ if(!active)return;
+ const r=find(k);
+ netKey=k;choose(k,goal);
+ for(const el of rows)el.setAttribute('aria-pressed',String(el===active));
+ renderView(main.querySelector('.branchOut'),branchDetail(r));
+ drawBranches();
+ if(save)remember()
+}
+// На узком экране у каждой должности своя линия с ответвлением к каждому пункту.
+function elbow(x,y,u,v,i){
+ const dir=Math.sign(v-y);
+ const lane=x+(u-x-12)*(1-(dir>0?i:2-i)/3);
+ const r=Math.min(9,Math.abs(v-y)/2,lane-x);
+ return 'M'+x+' '+y+' H'+(lane-r)+' Q'+lane+' '+y+' '+lane+' '+(y+dir*r)+
+  ' V'+(v-dir*r)+' Q'+lane+' '+v+' '+(lane+r)+' '+v+' H'+u
+}
+// Измеряем границы кнопок после переноса текста. Разрыв линии у пустой
+// должности показывает отсутствие пункта, количество линий оценку не меняет.
+function drawBranches(){
+ const graph=main.querySelector('.branchMap');
+ if(!graph||!graph.clientWidth)return;
+ const root=graph.querySelector('.branchHub'),item=graph.querySelector('.branchItem[aria-pressed=true]');
+ const svg=graph.querySelector('.branchWires'),box=graph.getBoundingClientRect();
+ const anchor=(el,side)=>{
+  const b=el.getBoundingClientRect();
+  return [b[side]-box.left,(b.top+b.bottom)/2-box.top];
+ };
+ const [sx,sy]=anchor(root,'right'),[ax,ay]=anchor(item,'right');
+ const phone=sx>ax;
+ // Сдвигаем выходные узлы к выбранной строке в пределах свободного места.
+ const out=graph.querySelector('.branchOut'),list=graph.querySelector('.branchList');
+ const room=Math.max(0,(list.offsetHeight-out.offsetHeight)/2);
+ const dy=ay-anchor(list,'left')[1];
+ out.style.transform='translateY('+Math.max(-room,Math.min(room,dy))+'px)';
+ const arc=([x,y],[u,v])=>{
+  const d=(u-x)*.47;
+  return 'M'+x+' '+y+' C'+(x+d)+' '+y+' '+(u-d)+' '+v+' '+u+' '+v
+ };
+ let focus='',other='',paths='';
+ for(const el of graph.querySelectorAll('.branchItem')){
+  const on=el===item,[u,v]=anchor(el,'left');
+  const d=phone?'M'+(u-12)+' '+sy+' V'+(v-11)+' Q'+(u-12)+' '+v+' '+(u+1)+' '+v:arc([sx-1,sy],[u+1,v]);
+  const path='<path class="branchArc'+(on?' picked':'')+'" data-k="'+h(el.dataset.k)+'" d="'+d+'" stroke="'+hubColors[goal]+'"/>';
+  if(on)focus=path;else other+=path
+ }
+ for(const el of graph.querySelectorAll('.branchEnd')){
+  const i=+el.dataset.l,z=find(netKey).roles[i];
+  const [u,v]=anchor(el,'left');
+  const y=ay+(i-1)*7;
+  const d=u-ax<79&&Math.abs(v-y)>45?elbow(ax-1,y,u+1,v,i):arc([ax-1,y],[u+1,v]);
+  paths+='<path class="endArc'+(z.s==='Н'?' broken':'')+'" data-l="'+i+'" d="'+d+'" stroke="'+colors[z.s]+'"/>'
+ }
+ svg.setAttribute('viewBox','0 0 '+box.width+' '+box.height);
+ renderView(svg,other+focus+paths)
+}
+main.addEventListener('keydown',e=>{
+ if(!e.target.matches('.branchItem')||!['ArrowDown','ArrowUp','Home','End'].includes(e.key))return;
+ e.preventDefault();
+ const items=[...main.querySelectorAll('.branchItem')],i=items.indexOf(e.target);
+ const target=items[({Home:0,End:items.length-1,ArrowDown:i+1,ArrowUp:i-1})[e.key]];
+ if(target){target.focus();selectBranch(target.dataset.k)}
+});
+document.fonts.ready.then(drawBranches);
+main.addEventListener('toggle',e=>{if(e.target.matches('.branchExtra'))drawBranches()},true);
+
 function rights(){
  const warning=$('memoryWarn');if(warning)warning.remove();
  if(!local&&tab!==2){
@@ -1888,7 +2211,7 @@ document.addEventListener('click',e=>{
  if(cmd==='net'){selectAtlas(x);return}
  if(cmd==='view3'){moveAtlas(x);return}
  if(cmd==='netgoal'){selectHub(+x);return}
- if(cmd==='netreset'){resetAtlas();netKey='';overview=true;only=false;render();return}
+ if(cmd==='netreset'){resetAtlas();overview=true;only=false;render();focusAtlas();return}
  if(cmd==='netclause'){showAtlasPoint(x);return}
  if(cmd==='flowdetail'){
    if(key!==x){choose(x);render()}
@@ -1930,7 +2253,7 @@ document.addEventListener('click',e=>{
   return
  }
  if(cmd==='goal'&&tab===1&&front==='graph'){selectHub(+x);return}
- if(cmd==='all'&&tab===1&&front==='graph'){resetAtlas();netKey='';overview=true;only=false;render();return}
+ if(cmd==='all'&&tab===1&&front==='graph'){resetAtlas();overview=true;only=false;render();focusAtlas();return}
  if(cmd==='goal'){if(tab===1){overview=false;only=false}pickGoal(+x);render(tab===1)}
  if(cmd==='goalonly'||cmd==='via'||cmd==='all'){tab=1;only=false;overview=cmd==='all';if(cmd==='via'){front='volume';choose(y,+x)}else if(!overview)pickGoal(+x);render(true)}
  if(cmd==='plans')explainPlans();
@@ -1945,7 +2268,7 @@ document.addEventListener('click',e=>{
  if(cmd==='method'||cmd==='help')guide(cmd==='help');
  if(cmd==='context')inspect(key);
  if(cmd==='mode'){if(x==='graph')resetAtlas();front=x;render();if(x==='graph')focusMapOnPhone()}
- if(cmd==='filter'){if(front==='graph')resetAtlas();only=!only;if(!overview)pickGoal(goal);render()}
+ if(cmd==='filter'){if(front==='graph'&&(overview||netClause))resetAtlas();only=!only;if(!overview)pickGoal(goal);render()}
  if(cmd==='back'){activeFac=[...new Set(results.map(a=>a.fac))].sort((a,b)=>a.localeCompare(b,'ru'))[+x];choices(+y)}
  if(cmd==='edit'&&(!dialog.open||closePanel())){const t=results.find(a=>a.id===x);if(t)form(t.key,levels.indexOf(t.level),x)}
  if(cmd==='delete'&&confirm('Удалить выбранное предложение из этого браузера?')){results=results.filter(a=>a.id!==x);unsent=true;persist();render()}
@@ -1962,4 +2285,5 @@ let closedBefore=[];
 window.addEventListener('beforeprint',()=>{closedBefore=[...document.querySelectorAll('.response details:not([open])')];closedBefore.forEach(el=>el.open=true)});
 window.addEventListener('afterprint',()=>closedBefore.forEach(el=>el.open=false));
 restore();render();
+
 </script></body></html>
