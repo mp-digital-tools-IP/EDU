@@ -255,6 +255,80 @@ dialog{width:min(635px,100%);height:100%;max-height:100%;max-width:100%;margin:0
 @media(min-width:1451px){.head nav{gap:clamp(16px,1.8vw,42px)}.head{gap:clamp(25px,4vw,86px)}}.downloads{display:flex;gap:12px;align-items:center;margin-left:auto;white-space:nowrap;flex-shrink:0}.downloads a{font-size:14px;color:var(--green);font-weight:600;line-height:1.6;border-bottom:1px dotted #79aba2}.downloads a:hover{color:#102f35;border-bottom-color:currentColor}.head .mini{margin-left:0}.head{gap:clamp(16px,2.4vw,36px)}.head nav{gap:clamp(15px,1.8vw,33px)}.head .brand{width:clamp(126px,12vw,170px)}
 @media(max-width:1250px){.head{gap:12px}.head nav{gap:15px}.head .navitem{font-size:14px}.head .brand{width:132px}.downloads{gap:8px}.downloads a{font-size:13px}}@media(max-width:1090px){.head .brand{width:112px}.head nav{gap:10px}.head{gap:9px}.head .navitem{font-size:13.5px}.head .mini b{display:none}}@media(max-width:955px){.head{gap:3px 20px}.head .brand{width:126px}.head .mini b{display:inline}.downloads a{font-size:14px}}@media(max-width:490px){.head .mini b{display:none}.head .brand{width:117px}.head{gap:2px 9px}.downloads{gap:12px}.head .navitem{font-size:13px}.head nav{gap:2px}}@media(max-width:370px){.head .navitem{font-size:12px}.head .navitem:last-child{font-size:11.5px}.head .brand{width:105px}}@media print{.downloads{display:none}}
 .gapRecap{margin-top:13px}.gapRecap summary{padding:7px 0}.gapPairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,410px),1fr));gap:15px;margin-top:15px}.gapList h3{color:var(--color);font-size:16px;margin:0 0 7px}.gapLink{display:flex;align-items:baseline;text-align:left;background:white;width:100%;margin-bottom:3px;border-radius:6px;padding:8px 11px;font-size:14px;gap:8px}.gapLink span{color:var(--color);min-width:55px;font-weight:650}.gapLink:hover,.gapLink:focus-visible{background:var(--p)}.gapList{min-width:0}.gapRecap .gapPairs{margin-top:8px}.oneGoal .bandAxis>div:first-child{justify-content:center}.gapLink{overflow-wrap:anywhere}.roleHead{align-self:stretch}
+/* Схема связей. Одна сетка кодов и целей при любой ширине. */
+.compactHeads,.rolePins{display:none}
+@media screen and (max-width:960px){
+ .flowbox{--axis:31% 10% 27% 10% 22%;padding:12px 12px 0}
+ .flowbox>.fheads{display:none}
+ .flowbox>.mobilefilter{display:flex;align-items:stretch;gap:8px;margin:0 0 12px;min-width:0}
+ .mobileChoice,.readKpi{min-height:44px;font-size:14px;line-height:1.22;border-radius:9px}
+ .mobileChoice{position:relative;display:flex;align-items:center;gap:9px;min-width:0;flex:1;padding:7px 29px 7px 10px;background:#eff6f3;border:1px solid #cee0d9;font-weight:510}
+ .mobileChoice b{color:var(--green);font-weight:680;flex:none}
+ .choiceLabel{overflow-wrap:anywhere}
+ .mobileChoice::after{content:'';position:absolute;right:13px;width:7px;height:7px;transform:translateY(-2px) rotate(45deg);border-right:2px solid var(--green);border-bottom:2px solid var(--green);pointer-events:none}
+ .mobileChoice:focus-within{outline:2px solid #227b70;outline-offset:2px}
+ .mobileChoice #pick{position:absolute;inset:0;opacity:0;width:100%;height:100%;min-height:0;min-width:0;margin:0;cursor:pointer}
+ .readKpi{font-weight:620;padding:6px 9px;border:1px solid #b7d3c9;color:var(--green)}
+ .flow,.compactHeads{display:grid;grid-template-columns:var(--axis);align-items:stretch}
+ .compactHeads{margin-bottom:7px;color:var(--muted);font-size:14px;line-height:1.2}
+ .compactHeads b{font-weight:600;align-self:end}
+ .compactHeads b:nth-child(2){grid-column:3}
+ .compactHeads b:nth-child(3){grid-column:5}
+ .flow{position:relative;grid-template-rows:auto auto;row-gap:15px}
+ .flow .flist,.flow .glist,.flow .rolePins{display:grid;min-width:0;grid-row:1}
+ .flow .flist{gap:2px;grid-column:1;grid-auto-rows:minmax(36px,1fr)}
+ .flow .glist{grid-column:3;gap:8px;grid-template-rows:repeat(5,minmax(78px,1fr))}
+ .flow .gItem{padding:7px 8px;min-width:0;border-left-width:4px;line-height:1.17}
+ .flow .gItem b{font-size:15px;letter-spacing:-.3px}
+ .flow .gItem small{font-size:12px;line-height:1.22;margin-top:5px}
+ .flow .rItem,.flow:not(.mapped) .rItem{padding:4px;gap:4px;line-height:1.17;font-size:13px;border-right-width:3px}
+ .flow .rItem .key{min-width:43px;font-size:12.5px}
+ .flow .rolePins{grid-column:5;grid-template-rows:repeat(3,minmax(84px,1fr));align-items:center;gap:7px}
+ .rolePin{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:8px;min-height:75%;width:100%;min-width:0;text-align:left;background:#fff;border:1px solid var(--line);border-left:4px solid var(--color);border-radius:3px 10px 10px 3px;padding:12px 9px;line-height:1.16}
+ .rolePin:active{background:var(--p)}
+ .rolePin b{font-size:15px;letter-spacing:-.4px;font-weight:650}
+ .rolePin .state{display:flex;flex-direction:column;align-items:flex-start;gap:4px;font-size:14px;letter-spacing:-.23px}
+ .rolePin .state i{font-size:18px;width:24px;height:24px}
+ .flow>.rolesPane{grid-column:1/-1;grid-row:2;padding:4px 0 0;border-top:1px solid var(--line);gap:4px}
+ .flow .selTitle{padding-left:0}
+ .flow .cord{stroke-linecap:round}
+ .flow .rItem,.flow .gItem,.rolePin{touch-action:manipulation}
+}
+@media screen and (max-width:739px){
+ .flowbox{--axis:29% 10% 27% 10% 24%}
+ .flow .gItem small{display:none}
+ .flow .gItem b{font-size:14px;hyphens:auto;overflow-wrap:anywhere}
+ .flow .rItem,.flow:not(.mapped) .rItem{flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;font-size:12.5px}
+}
+@media screen and (max-width:559px){
+ .flowbox{--axis:17% 15% 29% 13% 26%;padding:10px 9px 0;border-radius:14px}
+ .flowbox>.mobilefilter{gap:6px;margin-bottom:10px}
+ .mobileChoice,.readKpi{font-size:13px}
+ .mobileChoice{padding:6px 23px 6px 8px;gap:6px}
+ .mobileChoice::after{right:10px;width:6px;height:6px}
+ .readKpi{padding:5px 7px}
+ .compactHeads{font-size:12.5px}
+ .flow .flist{grid-auto-rows:minmax(31px,1fr);gap:2px}
+ .flow .glist{gap:7px;grid-template-rows:repeat(5,minmax(73px,1fr))}
+ .flow .rItem,.flow:not(.mapped) .rItem{align-items:center;justify-content:center;flex-direction:row;padding:1px 0}
+ .flow .rItem .key{min-width:0;font-size:clamp(12px,3.38vw,14.5px);letter-spacing:-.34px}
+ .flow .rItem .nm{display:none}
+ .flow .gItem{padding:6px 4px 6px 6px;border-radius:2px 8px 8px 2px}
+ .flow .gItem b{font-size:clamp(12px,3.26vw,14px);line-height:1.23;letter-spacing:-.28px}
+ .rolePin{padding:7px 5px 7px 7px;min-height:76%;border-left-width:3px;gap:8px}
+ .rolePin b{font-size:clamp(12px,3.3vw,14px);line-height:1.16;letter-spacing:-.37px}
+ .rolePin .state{font-size:clamp(12px,3.22vw,14px);gap:5px}
+ .flow .gItem,.rolePin{overflow-wrap:anywhere}
+ .compactHeads b{letter-spacing:-.29px}
+}
+@media screen and (max-width:374px){
+ .flowbox{--axis:18.5% 12.5% 30% 11% 28%;padding-inline:6px}
+ .flow .gItem,.rolePin{padding-inline:4px 2px}
+ .compactHeads,.rolePin b,.flow .gItem b{font-size:12px}
+ .mobileChoice,.readKpi{font-size:12.5px}
+ .flow .flist{grid-auto-rows:minmax(30px,1fr);gap:1px}
+}
+
 </style></head>
 <body>
 <header><div class="wrap head">
@@ -407,27 +481,36 @@ function branchTag(g){
  if(g===5)return pr+' показателя программы';
  return 'В программе '+pr+'   /   В карте '+ma
 }
+const compactFlow=window.matchMedia('(max-width: 960px)');
+function compactRoles(r){
+ const names=['ППС','Зав. кафедрой','Декан'];
+ return '<div class="rolePins">'+r.roles.map((z,i)=>btn(
+  'cell:'+r.key+':'+i,'<b>'+names[i]+'</b>'+mark(z.s),
+  'rolePin b'+z.s,'aria-label="'+h(long[i]+' · '+stat[z.s]+'. Действующие пункты КПЭ')+'" data-l="'+i+'"'
+ )).join('')+'</div>';
+}
 function flow(){
  const r=selected(),rr=pathRows(),gs=[0,1,2,3,source==='p'?5:4];
  const current=source==='p'?'Приоритет-2030':'Карта университета';
  let list=rr.map(x=>{
  const active=x.key===key,inG=linked(x).includes(goal);
- return btn('pick:'+x.key,txt(x.key,'key')+txt(x.short,'nm'),'rItem '+(active?'active ':'')+(inG?'ingroup':''),pressed(active)+' title="'+h(x.full)+'" data-k="'+x.key+'"')
+ return btn('pick:'+x.key,txt(x.key,'key')+txt(x.short,'nm'),'rItem '+(active?'active ':'')+(inG?'ingroup':''),pressed(active)+' aria-label="'+h(x.key+' · '+x.short)+'" title="'+h(x.full)+'" data-k="'+x.key+'"')
  }).join('');
  const glist=gs.map(g=>btn('goal:'+g,'<b>'+(g<4?group[g]+'<br>':'')+h(goals[g])+'</b><small>'+branchTag(g)+'</small>','gItem '+(g===goal?'active ':'')+(linked(r).includes(g)?'related':''),pressed(goal===g)+' title="'+h(D.info[group[g]])+'" data-g="'+g+'"')).join('');
  const options=rr.map(x=>[x.key,x.key+' · '+x.title]);
- const shortcuts='<label class="picker">Показатель<select id="pick">'+opt(options,key)+'</select></label>';
+ const shortcuts='<label class="mobileChoice"><b>'+h(key)+'</b>'+txt(r.short,'choiceLabel')+
+  '<select id="pick" aria-label="Выбрать показатель по названию">'+opt(options,key)+'</select></label>';
  const rows=r.roles.map((z,i)=>card(r,z,i)).join('');
- const mobileGoal='<label class="picker">Стратегическая цель<select id="aim">'+opt(gs.map(g=>[String(g),(g<4?group[g]+' · ':'')+goals[g]]),String(goal))+'</select></label>';
+ const compactHead='<div class="mobilefilter">'+shortcuts+btn('read:'+r.key,'Пункты КПЭ ›','readKpi')+'</div>'+
+  '<div class="compactHeads"><b>1. Код</b><b>2. Цель</b><b>3. Должность</b></div>';
  let left='<div class="flist">'+list+'</div>',mid='<div class="glist">'+glist+'</div>';
  renderView(main,'<div class="title ftitle"><h1>КПЭ университета</h1>'+btn('method','<b>Все 120 связей</b>'+['В','К','Н'].map(s=>'<span class="c'+s+'"><b>'+statusTotal(D.rows)[s]+'</b> '+stat[s]+'</span>').join(''),'quick')+modeButtons()+'</div>'+
  '<div class="flowbox"><div class="fheads"><div>1. '+current+' <span>'+ (source==='p'?'14':rr.length+' из 28')+'</span></div><div>2. Стратегические цели</div><div>3. КПЭ по должностям</div></div>'+
- '<div class="mobilefilter">'+(source==='p'?shortcuts+mobileGoal:mobileGoal+shortcuts)+
- '<div class="mrelated">'+(linked(r).length>1?'Связь с целями '+linked(r).map(g=>btn('goal:'+g,group[g],'text',pressed(g===goal))).join(' '):'')+'</div></div>'+
- '<div class="flow '+(source==='s'?'mapped':'')+'" id="flow"><svg id="edges" aria-hidden="true"></svg>'+left+mid+'<div class="rolesPane"><div class="selTitle"><div class="topKey">'+h(r.key)+'<span>'+h(lineType(r,goal))+'</span></div><h2>'+h(r.title)+'</h2>'+planSnippet(r)+btn('time:'+r.key,'По годам и по отчётам  ›','text viewTime')+'</div><div id="leaves">'+rows+'</div></div></div>'+
+ compactHead+
+ '<div class="flow '+(source==='s'?'mapped':'')+'" id="flow"><svg id="edges" aria-hidden="true"></svg>'+left+mid+compactRoles(r)+'<div class="rolesPane"><div class="selTitle" aria-live="polite"><div class="topKey">'+h(r.key)+'<span>'+h(lineType(r,goal))+'</span></div><h2>'+h(r.title)+'</h2>'+planSnippet(r)+btn('time:'+r.key,'По годам и по отчётам  ›','text viewTime')+'</div><div id="leaves">'+rows+'</div></div></div>'+
  '<div class="flowFoot"><div>'+btn('context',goal<4?'Формулировка '+group[goal]+' и источники':'Пояснение и источники','text')+pairLink(r)+'</div>'+btn('goalonly:'+goal,'Все КПЭ по цели  ›','more')+'</div></div>'+
  '<div class="subline">Выберите показатель или цель. Нажмите на должность, чтобы увидеть действующие пункты КПЭ. '+btn('method','Как читать связи','text')+'</div>'+foot());
- $('pick').onchange=e=>{choose(e.target.value);render();inspect(key)};$('aim').onchange=e=>{pickGoal(+e.target.value);render()};raf()
+ $('pick').onchange=e=>{choose(e.target.value);render();$('pick').focus({preventScroll:true})};raf()
 }
 function pairLink(r){
  let rel=source==='p'?D.rows.filter(x=>x.rel===r.key || x.key===r.key&&x.map):r.rel?[find(r.rel)]:r.pr?[r]:[];
@@ -446,18 +529,12 @@ function raf(){cancelAnimationFrame(timer);timer=requestAnimationFrame(draw)}
 function draw(){
  if(tab!==0||!$('edges'))return;
  const parent=$('flow'),root=parent.getBoundingClientRect(),svg=$('edges');
- const mobilePath=!parent.querySelector('.flist').offsetWidth;
+ const compact=parent.querySelector('.rolePins').offsetWidth>0;
  const center=(el,side,dy=0)=>{const a=el.getBoundingClientRect();return [a[side]-root.left,a.top-root.top+a.height/2+dy]};
  const path=(a,b,stroke,w,opacity,layer,att='')=>{
  let [x,y]=a,[x2,y2]=b,w1=(x2-x)*.43;
  return '<path d="M'+x+','+y+' C'+(x+w1)+','+y+' '+(x2-w1)+','+y2+' '+x2+','+y2+'" fill="none" stroke="'+stroke+'" stroke-width="'+w+'" opacity="'+opacity+'" '+att+'/>'
  };
- if(mobilePath){
- const start=center(parent.querySelector('.selTitle'),'left'),leaves=Array.from(parent.querySelectorAll('.leaf'));
- svg.setAttribute('viewBox','0 0 '+root.width+' '+root.height);
- renderView(svg,leaves.map((el,i)=>{const a=center(el,'left'),c=colors[selected().roles[i].s];return '<path d="M'+start[0]+','+start[1]+' Q'+(18-i*7)+','+start[1]+' '+(18-i*7)+','+(start[1]+24)+' L'+(18-i*7)+','+(a[1]-22)+' Q'+(18-i*7)+','+a[1]+' '+a[0]+','+a[1]+'" fill="none" stroke="'+c+'" opacity=".65" stroke-width="3"/>'}).join(''));
- return
- }
  const gc=['#008468','#3a76a2','#8563af','#bd681e','#527066','#697777'],nodes=Array.from(parent.querySelectorAll('.rItem')),targets=Array.from(parent.querySelectorAll('.gItem')),layers=[[],[],[]];
  targets.forEach(t=>{
  let g=+t.dataset.g;
@@ -466,13 +543,15 @@ function draw(){
  const links=linked(find(n.dataset.k)),a=center(n,'right',(links.indexOf(g)-(links.length-1)/2)*7);
  const b=center(t,'left',(j-(inside.length-1)/2)*Math.min(9,57/inside.length));
  const rate=n.dataset.k===key?2:g===goal?1:0,c=gc[g];
- layers[rate].push(path(a,b,c,6,rate===2?.99:rate===1?.44:.135,rate,'class="cord" data-go="line:'+n.dataset.k+':'+g+'"'))
+ const width=compact?[2.4,3.3,4.6][rate]:6;
+ const opacity=compact?[.22,.55,.99][rate]:[.135,.44,.99][rate];
+ layers[rate].push(path(a,b,c,width,opacity,rate,'class="cord" data-go="line:'+n.dataset.k+':'+g+'"'))
  })
  });
  const from=targets.find(t=>+t.dataset.g===goal);
- parent.querySelectorAll('.leaf').forEach((el,i)=>{
+ parent.querySelectorAll(compact?'.rolePin':'.leaf').forEach((el,i)=>{
  const a=center(from,'right',(i-1)*11),b=center(el,'left'),z=selected().roles[i];
- layers[2].push(path(a,b,colors[z.s],6,.74,2,'class="cord" data-go="cell:'+key+':'+i+'"'))
+ layers[2].push(path(a,b,colors[z.s],compact?4:6,.74,2,'class="cord" data-go="cell:'+key+':'+i+'"'))
  });
  svg.setAttribute('viewBox','0 0 '+root.width+' '+root.height);
  renderView(svg,layers.flat().join(''));
@@ -766,7 +845,15 @@ function inspect(k,focus=-1){
  const bottom='<div class="factBottom"><details><summary>Формулировка показателя и источники</summary>'+relatedText(r)+'</details>'+
  (refs.length?'<details><summary>Инициативы карты, где упомянут показатель · '+refs.length+'</summary>'+refs.map(a=>btn('init:'+idx(a.sc)+':'+a.code,h(a.sc+' · '+a.name)+(a.later.includes(k)?' (после 2027 года)':''),'text')).join('')+'</details>':'')+'</div>';
  drawer('Показатель и действующие пункты','<div class="dossier">'+top+tabs+'<div class="factRoles">'+r.roles.map((z,i)=>roleFacts(r,z,i,focus)).join('')+'</div>'+bottom+'</div>');
- dialog.classList.add('wideDialog');dialog.scrollTop=0
+ dialog.classList.add('wideDialog');dialog.scrollTop=0;
+ // Если карточки идут одна под другой, сразу показываем выбранную должность.
+ const card=box.querySelector('.roleFacts.chosen');
+ if(card&&compactFlow.matches){
+  const top=box.querySelector('.dhead').getBoundingClientRect().bottom;
+  const pos=card.getBoundingClientRect();
+  if(pos.bottom>dialog.getBoundingClientRect().bottom)
+   dialog.scrollTop=Math.max(0,pos.top-top-12)
+ }
 }
 dialog.addEventListener('close',()=>{if(!dialog.open){originFocus?.focus?.({preventScroll:true});originFocus=null}});
 dialog.addEventListener('click',e=>{if(e.target!==dialog)return;const b=dialog.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)closePanel()});
@@ -1023,7 +1110,14 @@ document.addEventListener('click',e=>{
  if(cmd==='tab'){tab=+x;if(tab===1){overview=true;only=false;front='volume'}if(tab===3){periodView='p';periodGroup=-1}if(tab===5){projectSet='map';projGroup=-1;projSearch=''}if(tab===0){source=selected().pr&&(!selected().map||goal!==4&&source==='p')?'p':'s';fitGroup(selected())}render(true)}
  if(cmd==='answers'){tab=2;render(true);if(!results.length)$('upload').click()}
  if(cmd==='src')switchSource(x);
- if(cmd==='pick'||cmd==='line'){choose(x,y===undefined?goal:+y);render();if(cmd==='pick'){document.querySelector('.rItem.active')?.focus({preventScroll:true});inspect(x)}}
+ if(cmd==='pick'||cmd==='line'){
+  const openDetails=cmd==='pick'&&(!compactFlow.matches||x===key);
+  choose(x,y===undefined?goal:+y);render();
+  if(cmd==='pick'){
+   document.querySelector('.rItem.active')?.focus({preventScroll:true});
+   if(openDetails)inspect(x)
+  }
+ }
  if(cmd==='goal'){if(tab===1){overview=false;only=false}pickGoal(+x);render(tab===1)}
  if(cmd==='goalonly'||cmd==='via'||cmd==='all'){tab=1;only=false;overview=cmd==='all';if(cmd==='via'){front='volume';choose(y,+x)}else if(!overview)pickGoal(+x);render(true)}
  if(cmd==='plans')explainPlans();
