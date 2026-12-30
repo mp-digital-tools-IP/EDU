@@ -979,6 +979,47 @@ button.hubTag:hover{text-decoration:underline}
  .orbitLegend>div{font-size:11px;gap:3px 6px}
 }
 @media(prefers-reduced-motion:reduce){.orbitBoard button{transition:none}}
+
+.cascadeBar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:12px 0}
+.cascadeMap,.freeCascade{position:relative;isolation:isolate;border:1px solid #d5e0dc;border-radius:16px;background:#fbfdfc;padding:18px 16px 18px 30px;margin-top:12px;--goal-color:#007966}
+.freeCascade{--goal-color:#596d78}
+.cascadeSpine,.cascadeWires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1;overflow:visible}
+.cascadeRoot{position:relative;background:var(--goal-color);color:white;border-radius:11px;padding:12px 16px;width:fit-content;max-width:100%}
+.cascadeRoot h2{color:inherit;font-size:clamp(18px,1.7vw,26px)}
+.cascadeRoot p{font-size:13px;color:#e3f4ed;margin-top:3px}
+.cascadeCards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px;margin-top:26px}
+.cascadeCard{position:relative;isolation:isolate;min-width:0;background:#f4f8f6;border:1px solid #cdded7;border-radius:12px;padding:10px}
+.cascadeIndicator{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;background:white;border:1px solid #b9d1c8;border-radius:8px;padding:8px 10px;text-align:left;font-size:15px;line-height:1.22}
+.cascadeCode{font-weight:700;white-space:nowrap;color:#005e53}
+.cascadeIndicator>b{margin-left:auto;color:#52756b}
+.cascadeTitle{font-weight:560}
+.cascadeRoles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding-top:37px}
+.cascadeRole{min-width:0;border:1px solid #d6e3dd;border-radius:8px;background:#fff;padding:6px;align-self:start}
+.cascadeRoleHead{font-size:13px;font-weight:660;line-height:1.18;min-height:48px;display:flex;flex-direction:column;justify-content:center;gap:5px;text-align:center}
+.cascadeRoleHead .state{font-size:11px;gap:3px;justify-content:center;line-height:1.15}
+.cascadeRoleHead .state i{width:15px;height:15px;min-width:15px;font-size:11px}
+.cascadePoints{display:grid;gap:4px;margin-top:5px}
+.cascadePoint{display:block;width:100%;border:1px solid color-mix(in srgb,var(--color) 40%,white);background:var(--p);border-radius:6px;padding:6px 5px;text-align:left;overflow-wrap:anywhere;line-height:1.2}
+.cascadePoint .cascadeCode{display:block;color:var(--color);font-size:14px}
+.cascadeName{display:block;font-size:12px;color:#254547;margin-top:3px}
+.cascadePoint:hover,.cascadeIndicator:hover{border-color:#007966;box-shadow:0 1px 5px #003d3125}
+.cascadeHelp{font-size:14px;color:#496363;margin:10px 0}
+@media(min-width:1650px){.cascadeCards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:1050px){.cascadeCards{grid-template-columns:1fr}}
+@media(max-width:600px){
+ .cascadeMap,.freeCascade{padding:10px 8px 10px 23px;border-radius:12px}
+ .cascadeRoot{padding:9px 10px}
+ .cascadeCards{gap:22px;margin-top:22px}
+ .cascadeCard{padding:6px}
+ .cascadeIndicator{font-size:13px;padding:7px;gap:5px}
+ .cascadeRoles{gap:4px}
+ .cascadeRole{padding:4px 3px}
+ .cascadeRoleHead{font-size:12px;min-height:47px}
+ .cascadeRoleHead .state{font-size:10px}
+ .cascadeName{font-size:11px}
+ .cascadePoint{padding:5px 3px}
+ .cascadePoint .cascadeCode{font-size:12px}
+}
 </style></head>
 <body>
 <header><div class="wrap head">
@@ -1092,7 +1133,7 @@ function restore(){
  const r=find(a.get('k')),g=Number(a.get('g'));
  const valid=!!r&&has(r,g);
  if(valid){key=r.key;goal=g;source=a.get('src')==='s'&&r.map?'s':r.pr?'p':'s'}
- tab=({flow:0,'3d':1,plans:3,goals:4,projects:5,clauses:6,graph:7})[v]??7;
+ tab=({flow:0,'3d':1,plans:3,goals:4,projects:5,clauses:6,graph:7})[v]??0;
  overview=!valid||a.get('all')==='1';
  only=a.get('filter')==='gaps'&&(overview||hasGap(r));
  periodView=a.get('years')==='s'?'s':'p';
@@ -1133,7 +1174,7 @@ function switchSource(s){
 function heading(t,tools=''){return '<div class="title"><h1>'+h(t)+'</h1><div class="tools">'+tools+'</div></div>'}
 function menu(){
  const names={7:'Граф СЦ',0:'Связи',4:'Сводка по СЦ',1:'Матрица и 3D',6:'Пункты КПЭ',3:'Планы по годам',5:'Мероприятия'};
- renderView($('nav'),[7,0,4,1,6,3,5].map(i=>btn('tab:'+i,h(names[i]),'navitem '+(i===tab?'on':''),i===tab?'aria-current="page"':'')).join(''));
+ renderView($('nav'),[0,1,7,6,3,4,5].map(i=>btn('tab:'+i,h(names[i]),'navitem '+(i===tab?'on':''),i===tab?'aria-current="page"':'')).join(''));
 }
 function render(up=false){
  if(tab!==7)leaveGraphScreen();main.dataset.tab=String(tab);menu();if(up)window.scrollTo(0,0);
@@ -1926,7 +1967,7 @@ function atlasKey(r){
 }
 function atlas(){
  const header=graphHeader();
- if(!overview&&!netClause){branchView(header);return}
+ if(!overview&&!netClause){cascadeView(header);return}
  if(netLayer==='priority'){priorityView(header);return}
  const data=graphScope();
  if(!data.selectedRow)netKey='';
@@ -2001,6 +2042,8 @@ function focusMapOnPhone(){
 
 // Перспективная проекция. Глубина у показателя зависит от охвата должностей.
 function drawAtlas(){
+ drawCascade();
+ if(main.querySelector('.cascadeMap'))return;
  if(main.querySelector('.orbitBoard')){drawOrbit();return}
  if(main.querySelector('.branchMap')){drawBranches();return}
  const board=main.querySelector('.netBoard');if(!board||!board.clientWidth)return;
@@ -2427,8 +2470,8 @@ function priorityView(header){
   '<div class="orbitHint"></div><div class="orbitBoard"><svg class="orbitWires" aria-hidden="true"></svg>'+center+hubs+nodes+'</div>'+
   free+'<div class="orbitLegend"></div></section>';
  renderView(main,'<div class="overview type-graph prOverview">'+header+'<div class="orbitGrid">'+board+
-  '<section class="orbitPanel" aria-live="polite"></section></div></div>');
- updateOrbit()
+  '<section class="orbitPanel" aria-live="polite"></section></div>'+freeCascade()+'</div>');
+ updateOrbit();drawCascade()
 }
 function orbitSummary(){
  const [title,desc]=orbitDescs[netLens];
@@ -2567,6 +2610,7 @@ function graphHeader(){
   pressed(wide)+' aria-label="'+(wide?'Свернуть':'На весь экран')+'"');
  const title=heading('Граф стратегических целей',scope+stage);
  if(netLayer==='all')return title+'<div class="atlasBar">'+goalBar()+gapsButton()+'</div>';
+ if(!overview)return title+'<div class="gbar prGbar">'+[0,1,2,3,5].map(i=>btn('goal:'+i,h(i===5?'Без привязки':group[i]),'goalTab',pressed(i===goal))).join('')+'</div>';
  const modes=Object.entries(lensNames).map(([k,t])=>{
   const m=prMetric(program,k);
   return btn('lens:'+k,txt(t)+'<b>'+fraction(m)+'</b>','lensKey',pressed(k===netLens)+' aria-label="'+t+' · '+fraction(m)+'"')
@@ -2593,13 +2637,13 @@ function zoomGraph(anchor,action){
  const b=anchor.getBoundingClientRect(),x=b.left+b.width/2,y=b.top+b.height/2;
  const was=!!main.querySelector('.branchMap');
  action();
- const view=main.querySelector('.branchBox,.orbitShell,.netGrid');
+ const view=main.querySelector('.cascadeMap,.branchBox,.orbitShell,.netGrid');
  if(!view||lowMotion())return;
  const rect=view.getBoundingClientRect();
  const origin=Math.max(0,Math.min(rect.width,x-rect.left))+'px '+Math.max(0,Math.min(rect.height,y-rect.top))+'px';
  const from=was&&overview?1.12:.72;
  const move=reveal(view,[{transformOrigin:origin,opacity:.22,transform:'scale('+from+')'},{transformOrigin:origin,transform:'scale(1)',opacity:1}],390);
- if(move)move.onfinish=()=>{if(view.isConnected)drawBranches()};
+ if(move)move.onfinish=()=>{if(view.isConnected){drawBranches();drawCascade()}};
  const active=main.querySelector('.branchItem[aria-pressed=true]');
  if(active)zoomPoints(active)
 }
@@ -2611,7 +2655,7 @@ function graphOverview(layer=netLayer){
 function graphCommand(cmd,x,a){
  if(cmd==='graphRules'){graphRules();return true}
  if(cmd==='allFacts'){allFacts();return true}
- if(cmd==='match'&&a.closest('.branchOut')){
+ if(cmd==='match'&&a.closest('.cascadeMap,.freeCascade')){
   explainMatch(x,a.dataset.go.split(':')[2]);
   reveal(box,[{opacity:.15,transform:'translateX(22px) scale(.96)'},{opacity:1,transform:'none'}],260);
   return true
@@ -2691,6 +2735,85 @@ document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&!dialog.open&&document.body.classList.contains('graphScreen'))leaveGraphScreen()
 });
+
+// Развёрнутая схема показывает все три уровня для каждого показателя сразу.
+function cascadeCard(r){
+ const roles=r.roles.map((z,i)=>{
+  const links=z.codes.length?z.codes.map(c=>{
+   const name=clauseIndex.get(c)?.name||c;
+   return btn('match:'+c+':'+r.key,txt(c,'cascadeCode')+txt(name,'cascadeName'),
+    'cascadePoint c'+z.s,'title="'+h(name)+' · '+h(stat[z.s])+'"')
+  }).join(''):btn('cell:'+r.key+':'+i,txt('Нет КПЭ','cascadeCode'),
+   'cascadePoint cascadeGap cН','title="'+h(z.why)+'"');
+  return '<section class="cascadeRole" data-role="'+i+'"><div class="cascadeRoleHead">'+
+   h(roleNames[i])+mark(z.s)+'</div><div class="cascadePoints">'+links+'</div></section>'
+ }).join('');
+ const origin=r.pr?'Приоритет-2030':'Карта целей';
+ return '<article class="cascadeCard"><svg class="cascadeWires" aria-hidden="true"></svg>'+
+  btn('read:'+r.key,txt(r.key,'cascadeCode')+txt(r.title,'cascadeTitle')+'<b aria-hidden="true">›</b>',
+   'cascadeIndicator','title="'+h(origin)+'"')+
+  '<div class="cascadeRoles">'+roles+'</div></article>'
+}
+function cascadeMap(rows,title,free=false){
+ return '<section class="'+(free?'freeCascade':'cascadeMap')+'">'+
+  '<svg class="cascadeSpine" aria-hidden="true"></svg><div class="cascadeRoot">'+
+  '<h2>'+h(title)+'</h2><p>'+amount(rows.length)+' · ППС, заведующий кафедрой, декан</p></div>'+
+  '<div class="cascadeCards">'+rows.map(cascadeCard).join('')+'</div></section>'
+}
+function freeCascade(){
+ return cascadeMap(unassigned,'Без привязки к стратегической цели',true)
+}
+function cascadeView(header){
+ const rows=graphRows();
+ const title=locName(goal);
+ const intro='<div class="cascadeBar">'+btn('netreset','‹ Все связи','graphTool')+
+  '<div class="branchLegend">'+['В','К','Н'].map(mark).join('')+'</div></div>';
+ renderView(main,'<div class="overview type-graph">'+header+intro+
+  cascadeMap(rows,title)+'<p class="cascadeHelp">Нажмите на показатель для источников или на код КПЭ для методики и полного текста.</p></div>');
+ const map=main.querySelector('.cascadeMap');
+ map.style.setProperty('--goal-color',hubColors[goal]);
+ drawCascade()
+}
+function drawCascade(){
+ const maps=main.querySelectorAll('.cascadeMap,.freeCascade');
+ const point=(el,box,side)=>{const r=el.getBoundingClientRect();return [r.left+r.width/2-box.left,(side==='top'?r.top:side==='bottom'?r.bottom:r.top+r.height/2)-box.top]};
+ const paint=(svg,box,paths)=>{
+  svg.setAttribute('viewBox','0 0 '+box.width+' '+box.height);
+  svg.replaceChildren(...paths.map(([d,color,dash])=>{
+   const p=document.createElementNS('http://www.w3.org/2000/svg','path');
+   p.setAttribute('d',d);p.setAttribute('stroke',color);p.setAttribute('fill','none');
+   p.setAttribute('stroke-width','2');p.setAttribute('stroke-linecap','round');
+   if(dash)p.setAttribute('stroke-dasharray','4 5');
+   return p
+  }))
+ };
+ for(const map of maps){
+  if(!map.clientWidth)continue;
+  const box=map.getBoundingClientRect(),root=map.querySelector('.cascadeRoot'),spine=map.querySelector('.cascadeSpine');
+  const cards=[...map.querySelectorAll('.cascadeCard')],rootPt=point(root,box,'bottom');
+  const left=10,edges=[];
+  if(cards.length){
+   const last=cards.at(-1).getBoundingClientRect();
+   edges.push(['M'+left+' '+rootPt[1]+' V'+(last.top-box.top-10), '#819b94']);
+   edges.push(['M'+rootPt[0]+' '+rootPt[1]+' V'+(rootPt[1]+6)+' H'+left,'#819b94'])
+  }
+  for(const card of cards){
+   const cb=card.getBoundingClientRect(),top=cb.top-box.top,mid=cb.left+cb.width/2-box.left;
+   edges.push(['M'+left+' '+(top-10)+' H'+mid+' V'+top,'#819b94']);
+   const svg=card.querySelector('.cascadeWires'),src=point(card.querySelector('.cascadeIndicator'),cb,'bottom');
+   const paths=[...card.querySelectorAll('.cascadeRole')].map((role,i)=>{
+    const dst=point(role.querySelector('.cascadeRoleHead'),cb,'top');
+    const status=role.querySelector('.state').classList.contains('cВ')?'В':role.querySelector('.state').classList.contains('cК')?'К':'Н';
+    const y=src[1]+12+i*4;
+    return ['M'+src[0]+' '+src[1]+' V'+y+' H'+dst[0]+' V'+dst[1],colors[status],status==='Н']
+   });
+   paint(svg,cb,paths)
+  }
+  paint(spine,box,edges)
+ }
+}
+window.addEventListener('resize',()=>requestAnimationFrame(drawCascade));
+document.fonts.ready.then(drawCascade);
 
 document.addEventListener('click',e=>{
  const a=e.target.closest('[data-go]');if(!a||a.disabled)return;e.preventDefault();
